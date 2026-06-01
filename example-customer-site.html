@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harmon Auto Detail — Professional Auto Detailing</title>
+  <meta name="description" content="Premium mobile auto detailing in your area. Interior & exterior packages. Book online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0a0a0a;
+      --dark:    #111111;
+      --dark2:   #1a1a1a;
+      --card:    #1e1e1e;
+      --border:  #2a2a2a;
+      --accent:  #e8c04a;
+      --accent2: #f5d470;
+      --white:   #f5f5f0;
+      --mid:     #888880;
+      --faint:   #555550;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .serif { font-family: 'Fraunces', serif; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 5rem);
+      height: 64px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem; font-weight: 900; letter-spacing: -0.02em;
+      color: var(--white); text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    nav ul { display: flex; gap: 2rem; list-style: none; }
+    nav ul a {
+      font-size: 0.85rem; font-weight: 500;
+      color: var(--mid); text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--white); }
+    .nav-cta {
+      font-size: 0.85rem; font-weight: 600;
+      color: var(--black); background: var(--accent);
+      padding: 0.5rem 1.25rem; border-radius: 6px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--accent2); transform: translateY(-1px); }
+    .nav-cta:active { transform: translateY(0); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 clamp(1.5rem, 5vw, 5rem) 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-img {
+      position: absolute; inset: 0; z-index: 0;
+      background: url('https://placehold.co/1920x1080/111111/333333?text=') center/cover no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to top, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,0.3) 100%);
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 900px; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag::before {
+      content: ''; width: 20px; height: 2px;
+      background: var(--accent); border-radius: 99px;
+    }
+    h1 {
+      font-size: clamp(3.5rem, 8vw, 9rem);
+      font-weight: 900; line-height: 0.93;
+      letter-spacing: -0.04em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    h1 em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      font-weight: 400; line-height: 1.75;
+      color: rgba(245,245,240,0.6);
+      max-width: 500px; margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.95rem; font-weight: 600;
+      color: var(--black); background: var(--accent);
+      padding: 0.85rem 2rem; border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(232,192,74,0.3);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+    .btn-gold:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,192,74,0.4); }
+    .btn-gold:active { transform: translateY(0); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.9rem; font-weight: 500;
+      color: rgba(245,245,240,0.6);
+      padding: 0.85rem 1.75rem; border-radius: 8px;
+      border: 1.5px solid var(--border);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { border-color: rgba(245,245,240,0.4); color: var(--white); }
+
+    /* ── STRIP ── */
+    .strip {
+      background: var(--accent);
+      padding: 1rem clamp(1.5rem, 5vw, 5rem);
+      display: flex; flex-wrap: wrap; gap: 2rem;
+      align-items: center; justify-content: center;
+    }
+    .strip-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--black);
+    }
+    .strip-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--black); opacity: 0.4; }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem clamp(1.5rem, 5vw, 5rem); }
+    .eyebrow {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .eyebrow::before {
+      content: ''; width: 16px; height: 2px;
+      background: var(--accent); border-radius: 99px;
+    }
+    .sec-title {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 900; letter-spacing: -0.03em;
+      line-height: 1.1; color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .sec-sub {
+      font-size: 0.95rem; line-height: 1.75; color: var(--mid);
+      max-width: 500px;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--dark); }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem; margin-top: 3.5rem;
+    }
+    .svc-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .svc-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 32px rgba(232,192,74,0.1);
+    }
+    .svc-icon {
+      font-size: 1.5rem; margin-bottom: 1.25rem;
+      width: 48px; height: 48px; border-radius: 10px;
+      background: rgba(232,192,74,0.1);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .svc-name {
+      font-family: 'Fraunces', serif;
+      font-size: 1.2rem; font-weight: 900; letter-spacing: -0.02em;
+      color: var(--white); margin-bottom: 0.5rem;
+    }
+    .svc-price {
+      font-family: 'Fraunces', serif;
+      font-size: 1.6rem; font-weight: 900; letter-spacing: -0.03em;
+      color: var(--accent); margin-bottom: 1rem; line-height: 1;
+    }
+    .svc-desc {
+      font-size: 0.88rem; line-height: 1.7; color: var(--mid);
+      margin-bottom: 1.5rem;
+    }
+    .svc-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.75rem; }
+    .svc-list li {
+      font-size: 0.85rem; color: var(--mid);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .svc-list li::before {
+      content: '✓'; font-size: 0.7rem; font-weight: 700;
+      color: var(--accent); flex-shrink: 0;
+    }
+    .svc-btn {
+      display: block; width: 100%; text-align: center;
+      font-size: 0.88rem; font-weight: 600;
+      padding: 0.75rem; border-radius: 8px;
+      text-decoration: none;
+      border: 1.5px solid var(--border);
+      color: var(--white);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .svc-btn:hover { background: var(--dark2); border-color: var(--faint); }
+    .svc-btn.gold {
+      background: var(--accent); color: var(--black);
+      border-color: var(--accent);
+      box-shadow: 0 2px 12px rgba(232,192,74,0.25);
+    }
+    .svc-btn.gold:hover { background: var(--accent2); border-color: var(--accent2); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--black); }
+    .about-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center; margin-top: 3.5rem;
+    }
+    .about-img {
+      border-radius: 18px; overflow: hidden;
+      aspect-ratio: 4/5;
+      background: var(--dark2);
+      position: relative;
+    }
+    .about-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block;
+    }
+    .about-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.6) 0%, transparent 50%);
+    }
+    .about-badge {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      background: var(--accent); color: var(--black);
+      border-radius: 10px; padding: 0.75rem 1rem;
+    }
+    .about-badge-num {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem; font-weight: 900; letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .about-badge-label { font-size: 0.75rem; font-weight: 600; margin-top: 0.15rem; }
+    .about-text {}
+    .about-body {
+      font-size: 1rem; line-height: 1.8; color: var(--mid);
+      margin-bottom: 2rem;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-bottom: 2.5rem;
+    }
+    .astat {
+      background: var(--dark); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem;
+    }
+    .astat-num {
+      font-family: 'Fraunces', serif;
+      font-size: 2rem; font-weight: 900; letter-spacing: -0.04em;
+      color: var(--accent); line-height: 1;
+    }
+    .astat-label {
+      font-size: 0.78rem; font-weight: 500; color: var(--faint);
+      margin-top: 0.25rem;
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--dark); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 1rem; margin-top: 3rem;
+    }
+    .gallery-item {
+      border-radius: 12px; overflow: hidden;
+      background: var(--card);
+    }
+    .gallery-item:first-child { grid-row: 1 / 3; }
+    .gallery-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    /* ── TESTIMONIALS ── */
+    #reviews { background: var(--black); }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem; margin-top: 3.5rem;
+    }
+    .review-card {
+      background: var(--dark); border: 1px solid var(--border);
+      border-radius: 16px; padding: 2rem;
+      transition: border-color 0.2s;
+    }
+    .review-card:hover { border-color: var(--faint); }
+    .stars { color: var(--accent); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 1rem; }
+    .review-text {
+      font-size: 0.92rem; line-height: 1.75; color: var(--mid);
+      font-style: italic; margin-bottom: 1.5rem;
+    }
+    .reviewer {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .reviewer-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Fraunces', serif;
+      font-size: 0.95rem; font-weight: 900; color: var(--black);
+    }
+    .reviewer-name { font-size: 0.88rem; font-weight: 600; color: var(--white); }
+    .reviewer-loc { font-size: 0.78rem; color: var(--faint); }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--dark); }
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; margin-top: 3.5rem; align-items: start;
+    }
+    .contact-form {
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .field label {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--faint);
+    }
+    .field input, .field select, .field textarea {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.85rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; color: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+    }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .field select option { background: var(--card); }
+    .submit-btn {
+      display: block; width: 100%; text-align: center;
+      font-size: 0.95rem; font-weight: 600;
+      color: var(--black); background: var(--accent);
+      padding: 0.95rem; border-radius: 8px;
+      border: none; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(232,192,74,0.25);
+      transition: background 0.2s, transform 0.15s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .submit-btn:hover { background: var(--accent2); transform: translateY(-2px); }
+    .submit-btn:active { transform: translateY(0); }
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .info-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .info-icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      background: rgba(232,192,74,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .info-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--faint);
+      margin-bottom: 0.25rem;
+    }
+    .info-val { font-size: 0.92rem; color: var(--mid); line-height: 1.6; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      padding: 2rem clamp(1.5rem, 5vw, 5rem);
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .footer-logo {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem; font-weight: 900; color: var(--white); text-decoration: none;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-size: 0.82rem; color: var(--faint); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-credit {
+      font-size: 0.78rem; color: var(--faint);
+    }
+    .footer-credit a { color: var(--accent); text-decoration: none; }
+
+    /* ── BUILT BY BADGE ── */
+    .built-by {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 100;
+      background: var(--accent); color: var(--black);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
+      padding: 0.5rem 0.9rem; border-radius: 99px;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(232,192,74,0.4);
+      transition: transform 0.2s;
+    }
+    .built-by:hover { transform: translateY(-2px); }
+
+    @media (max-width: 900px) {
+      .about-layout, .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:first-child { grid-row: auto; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Harmon<span>.</span>Auto</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div class="hero-tag">Mobile Auto Detailing</div>
+      <h1>We come to <em>you.</em></h1>
+      <p class="hero-sub">Premium hand detailing brought right to your driveway. Inside, outside, or both — your car leaves looking better than the day you bought it.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-gold">
+          Book a Detail
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#services" class="btn-ghost">View Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip">
+    <div class="strip-item">✓ Mobile — We Come to You</div>
+    <div class="strip-dot"></div>
+    <div class="strip-item">✓ Fully Insured</div>
+    <div class="strip-dot"></div>
+    <div class="strip-item">✓ 5-Star Rated</div>
+    <div class="strip-dot"></div>
+    <div class="strip-item">✓ Same-Week Booking</div>
+    <div class="strip-dot"></div>
+    <div class="strip-item">✓ 100% Satisfaction Guarantee</div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="eyebrow">Services</div>
+    <h2 class="sec-title">Pick your package.</h2>
+    <p class="sec-sub">Every detail is done by hand. No shortcuts, no rushing. Just a clean car you're proud to drive.</p>
+    <div class="services-grid">
+
+      <div class="svc-card">
+        <div class="svc-icon">✨</div>
+        <div class="svc-name">Exterior Wash & Shine</div>
+        <div class="svc-price">$80</div>
+        <div class="svc-desc">A thorough hand wash, clay bar, and wax that leaves your paint looking sharp.</div>
+        <ul class="svc-list">
+          <li>Hand wash & dry</li>
+          <li>Clay bar treatment</li>
+          <li>Carnauba wax application</li>
+          <li>Tire & rim clean</li>
+          <li>Window exterior polish</li>
+        </ul>
+        <a href="#contact" class="svc-btn">Book This</a>
+      </div>
+
+      <div class="svc-card" style="border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 8px 32px rgba(232,192,74,0.12);">
+        <div style="position:absolute; top:-13px; left:2rem; background:var(--accent); color:var(--black); font-size:0.7rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.85rem; border-radius:99px; font-family:'DM Sans',sans-serif;">Most Popular</div>
+        <div class="svc-icon">🏆</div>
+        <div class="svc-name">Full Detail</div>
+        <div class="svc-price">$175</div>
+        <div class="svc-desc">Inside and out. The full treatment that leaves no corner untouched.</div>
+        <ul class="svc-list">
+          <li>Everything in Exterior package</li>
+          <li>Full interior vacuum & shampoo</li>
+          <li>Leather conditioning</li>
+          <li>Dashboard & console detail</li>
+          <li>Interior glass cleaning</li>
+          <li>Air freshener finish</li>
+        </ul>
+        <a href="#contact" class="svc-btn gold">Book This</a>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon">🚗</div>
+        <div class="svc-name">Interior Only</div>
+        <div class="svc-price">$110</div>
+        <div class="svc-desc">Deep clean the inside — perfect after kids, pets, or a long road trip.</div>
+        <ul class="svc-list">
+          <li>Full vacuum (seats, floors, trunk)</li>
+          <li>Carpet & upholstery shampoo</li>
+          <li>Dashboard & door panel wipe-down</li>
+          <li>Interior glass clean</li>
+          <li>Odor elimination treatment</li>
+        </ul>
+        <a href="#contact" class="svc-btn">Book This</a>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-icon">🛡️</div>
+        <div class="svc-name">Paint Correction</div>
+        <div class="svc-price">From $250</div>
+        <div class="svc-desc">Remove swirls, scratches, and oxidation. Your paint restored to factory-fresh condition.</div>
+        <ul class="svc-list">
+          <li>Single or two-stage polish</li>
+          <li>Swirl & scratch removal</li>
+          <li>Paint sealant application</li>
+          <li>Ceramic coating available</li>
+        </ul>
+        <a href="#contact" class="svc-btn">Get a Quote</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-layout">
+      <div class="about-img">
+        <img src="https://placehold.co/600x750/1a1a1a/333333?text=" alt="Tom Harmon detailing a car" />
+        <div class="about-img-overlay"></div>
+        <div class="about-badge">
+          <div class="about-badge-num">5★</div>
+          <div class="about-badge-label">Google Rating</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="eyebrow">About Us</div>
+        <h2 class="sec-title">Tom Harmon.<br>Detail obsessed<br>since <em>2017.</em></h2>
+        <p class="about-body">I started Harmon Auto Detail because I believed people deserved more than a $10 gas station wash. Every car I touch gets my full attention — no employees, no shortcuts, just me and the car until it's right.<br><br>I come to you, so you don't lose your afternoon. Schedule online, I show up with everything I need, and you get your car back looking like it just rolled off the lot.</p>
+        <div class="about-stats">
+          <div class="astat">
+            <div class="astat-num">400+</div>
+            <div class="astat-label">Cars Detailed</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">7 yrs</div>
+            <div class="astat-label">In Business</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">100%</div>
+            <div class="astat-label">Mobile Service</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num">5.0</div>
+            <div class="astat-label">Avg. Review Score</div>
+          </div>
+        </div>
+        <a href="#contact" class="btn-gold">Book Your Detail</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="eyebrow">Our Work</div>
+    <h2 class="sec-title">Before. After.<br><em>Big difference.</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="https://placehold.co/800x600/1e1e1e/2a2a2a?text=" alt="Detail work 1" /></div>
+      <div class="gallery-item"><img src="https://placehold.co/400x280/1e1e1e/2a2a2a?text=" alt="Detail work 2" /></div>
+      <div class="gallery-item"><img src="https://placehold.co/400x280/1e1e1e/2a2a2a?text=" alt="Detail work 3" /></div>
+      <div class="gallery-item"><img src="https://placehold.co/400x280/1e1e1e/2a2a2a?text=" alt="Detail work 4" /></div>
+      <div class="gallery-item"><img src="https://placehold.co/400x280/1e1e1e/2a2a2a?text=" alt="Detail work 5" /></div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="eyebrow">Reviews</div>
+    <h2 class="sec-title">Straight from<br>the customers.</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Tom showed up on time, worked for 3 hours, and my truck looks brand new. I've been to plenty of detail shops and nothing compares. He comes to you and does better work. What more do you want?"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">D</div>
+          <div>
+            <div class="reviewer-name">Dave K.</div>
+            <div class="reviewer-loc">Full Detail — F-150</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"My daughter spilled a whole milkshake in my backseat. I thought it was ruined. Tom came out the next day and it looks better than before she ever got in the car. Seriously unreal."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">L</div>
+          <div>
+            <div class="reviewer-name">Linda P.</div>
+            <div class="reviewer-loc">Interior Detail — Honda Pilot</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Got the paint correction done before I sold my car. Got $1,500 more than I was expecting at the dealership. Tom's $275 job paid for itself about five times over."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">R</div>
+          <div>
+            <div class="reviewer-name">Ray M.</div>
+            <div class="reviewer-loc">Paint Correction — BMW 3 Series</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-layout">
+      <div>
+        <div class="eyebrow">Book Now</div>
+        <h2 class="sec-title">Ready for a<br>clean ride?</h2>
+        <p class="sec-sub" style="margin-bottom:2.5rem;">Fill out the form and I'll get back to you within a few hours to confirm your appointment. Same-week availability most weeks.</p>
+        <div class="contact-info">
+          <div class="info-item">
+            <div class="info-icon">📍</div>
+            <div>
+              <div class="info-label">Service Area</div>
+              <div class="info-val">Serving the greater metro area.<br>We come to you — home or office.</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">📞</div>
+            <div>
+              <div class="info-label">Phone</div>
+              <div class="info-val">(555) 234-5678</div>
+            </div>
+          </div>
+          <div class="info-item">
+            <div class="info-icon">🕐</div>
+            <div>
+              <div class="info-label">Hours</div>
+              <div class="info-val">Mon – Sat: 8am – 6pm<br>Sunday: By appointment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="field">
+            <label>First Name</label>
+            <input type="text" placeholder="John" />
+          </div>
+          <div class="field">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="(555) 000-0000" />
+        </div>
+        <div class="field">
+          <label>Service</label>
+          <select>
+            <option value="">Select a package...</option>
+            <option>Exterior Wash & Shine — $80</option>
+            <option>Full Detail — $175</option>
+            <option>Interior Only — $110</option>
+            <option>Paint Correction — From $250</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Vehicle (Year, Make, Model)</label>
+          <input type="text" placeholder="e.g. 2019 Toyota Camry" />
+        </div>
+        <div class="field">
+          <label>Preferred Date & Notes</label>
+          <textarea placeholder="When works for you? Anything else I should know about the vehicle?"></textarea>
+        </div>
+        <button class="submit-btn">Request Appointment →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="footer-logo">Harmon<span>.</span>Auto</a>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Book Now</a>
+    </div>
+    <p class="footer-credit">© 2026 Harmon Auto Detail · Website by <a href="#">Built By Micah</a></p>
+  </footer>
+
+  <!-- BUILT BY BADGE -->
+  <a href="#" class="built-by">Built By Micah ✦</a>
+
+</body>
+</html>
